@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Preparada?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #ff4f9a;
+      overflow: hidden;
+    }
+
+    .top {
+      width: 100%;
+      background: #b3003c;
+      color: black;
+      padding: 14px 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 60px);
+      text-align: center;
+      color: #000;
+      padding-top: 60px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      flex-direction: column; /* um embaixo do outro */
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffb3d9;
+      box-shadow: 0 0 0 3px #ffd966;
+      width: 180px;
+      max-width: 80vw;
+    }
+
+    #nao {
+      position: absolute; /* pra poder fugir */
+      top: 110px;          /* começa embaixo do Sim */
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 0, 90, 0.6);
+      font-size: 22px;
+      animation: fall linear infinite;
+      top: 60px;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0); }
+      to { transform: translateY(120vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    Para a MELHOR namorada do mundo
+  </div>
+
+  <div class="container">
+    <h1>PREPARADA?</h1>
+
+    <div class="buttons">
+      <button id="sim" onclick="window.location.href='amor1.html'">Sim</button>
+      <button id="nao">Não</button>
+    </div>
+  </div>
+
+  <script>
+    const nao = document.getElementById("nao");
+
+    nao.addEventListener("mouseover", fugir);
+    nao.addEventListener("touchstart", fugir);
+
+    function fugir() {
+      const larguraBotao = nao.offsetWidth;
+      const alturaBotao = nao.offsetHeight;
+      const limiteTopo = 80;
+
+      const maxX = window.innerWidth - larguraBotao - 10;
+      const maxY = window.innerHeight - alturaBotao - 10;
+
+      const x = Math.random() * maxX;
+      const y = limiteTopo + Math.random() * (maxY - limiteTopo);
+
+      nao.style.left = x + "px";
+      nao.style.top = y + "px";
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(criarCoracao, 350);
+  </script>
+</body>
+</html>
